@@ -82,15 +82,17 @@ export function Section({
   children,
   wide = false,
   id,
+  padding = "py-14 sm:py-20",
 }: {
   eyebrow?: string;
   title?: string;
   children: React.ReactNode;
   wide?: boolean;
   id?: string;
+  padding?: string;
 }) {
   return (
-    <section id={id} className="scroll-mt-6 px-4 py-14 sm:px-6 sm:py-20">
+    <section id={id} className={`scroll-mt-6 px-4 sm:px-6 ${padding}`}>
       <div className={`mx-auto ${wide ? "max-w-4xl" : "max-w-2xl"}`}>
         {(eyebrow || title) && (
           <header className="mb-10 text-center">

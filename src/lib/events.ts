@@ -22,6 +22,7 @@ export type EventInfo = {
   kicker: string; // small eyebrow text on cards
   side: Side;
   dateISO: string;
+  startTime: string; // HH:mm:ss in Singapore (UTC+08:00), used by the countdown.
   dateLabel: string; // "Saturday, 13 March 2027"
   dateShort: string; // "Sat 13 Mar"
   timeLabel: string; // "11:00 am – 1:00 pm"
@@ -48,6 +49,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     kicker: "Akad Nikah",
     side: "both",
     dateISO: "2027-03-13",
+    startTime: "09:00:00",
     dateLabel: "Saturday, 13 March 2027",
     dateShort: "Sat 13 Mar",
     timeLabel: "9:00 am – 10:00 am",
@@ -65,6 +67,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     kicker: "Yasmin's side",
     side: "yasmin",
     dateISO: "2027-03-13",
+    startTime: "11:00:00",
     dateLabel: "Saturday, 13 March 2027",
     dateShort: "Sat 13 Mar",
     timeLabel: "11:00 am – 1:00 pm",
@@ -81,6 +84,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     kicker: "Yasmin's side",
     side: "yasmin",
     dateISO: "2027-03-13",
+    startTime: "14:00:00",
     dateLabel: "Saturday, 13 March 2027",
     dateShort: "Sat 13 Mar",
     timeLabel: "2:00 pm – 4:00 pm",
@@ -97,6 +101,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     kicker: "Amir's side",
     side: "amir",
     dateISO: "2027-03-14",
+    startTime: "14:00:00",
     dateLabel: "Sunday, 14 March 2027",
     dateShort: "Sun 14 Mar",
     timeLabel: "2:00 pm – 4:00 pm",
@@ -113,10 +118,11 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     kicker: "Amir's side",
     side: "amir",
     dateISO: "2027-03-15",
+    startTime: "10:30:00",
     dateLabel: "Monday, 15 March 2027",
     dateShort: "Mon 15 Mar",
-    timeLabel: "11:00 am – 1:00 pm",
-    seatedBy: "Please be seated by 11:30 am",
+    timeLabel: "10:30 am – 1:00 pm",
+    seatedBy: "Please be seated by 11:00 am",
     photo: "/photos/golden.jpg",
     photoPosition: "center 45%",
     blurb: "A long, warm lunch with Amir's family.",

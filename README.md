@@ -10,7 +10,7 @@ Next.js 16 (App Router) + Tailwind 4. Guests sign in with their full name, see o
 | Yasmin's Family Reception | Sat 13 Mar 2027 | 11:00 am–1:00 pm | 11:30 am |
 | Yasmin's Friends Reception | Sat 13 Mar 2027 | 2:00–4:00 pm | 2:30 pm |
 | Amir's Friends Reception | Sun 14 Mar 2027 | 2:00–4:00 pm | 2:30 pm |
-| Amir's Family Reception | Mon 15 Mar 2027 | 11:00 am–1:00 pm | 11:30 am |
+| Amir's Family Reception | Mon 15 Mar 2027 | 10:30 am–1:00 pm | 11:00 am |
 
 Edit any of these in `src/lib/events.ts`.
 

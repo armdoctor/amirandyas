@@ -6,6 +6,7 @@ import { pickPromptForId } from "@/lib/notePrompts";
 import { DEMO_MODE } from "@/lib/config";
 import { RsvpForm } from "@/components/RsvpForm";
 import { SignOut } from "@/components/SignOut";
+import { EventCountdown } from "@/components/EventCountdown";
 import { Detail, FaqList, Hero, HeroTitle, Section, SignOff, VenueBlock } from "@/components/InviteSections";
 
 export const dynamic = "force-dynamic";
@@ -40,16 +41,17 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         />
       </Hero>
 
-      <Section>
+      <Section padding="pt-14 pb-6 sm:pt-20 sm:pb-8">
         <p className="text-center font-serif text-2xl italic leading-relaxed text-ink">{event.blurb}</p>
         {!single && invitedHere.length < household.members.length && (
           <p className="mt-6 text-center text-sm text-ink-soft">
             Joining us here: {invitedHere.map((m) => m.firstName).join(", ")}
           </p>
         )}
+        <EventCountdown startsAt={`${event.dateISO}T${event.startTime}+08:00`} eventName={event.name} />
       </Section>
 
-      <Section eyebrow="The details" title="When">
+      <Section eyebrow="The details" title="When" padding="pt-6 pb-14 sm:pt-8 sm:pb-20">
         <div className="grid grid-cols-1 gap-10 text-center sm:grid-cols-3">
           <Detail label="Date">{event.dateLabel}</Detail>
           <Detail label="Time">{event.timeLabel}</Detail>
