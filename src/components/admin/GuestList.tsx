@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Guest } from "@/lib/types";
 import { EVENT_LIST, type EventKey } from "@/lib/events";
 import { EditGuestDrawer } from "@/components/admin/EditGuestDrawer";
+import { CopyInviteButton } from "@/components/admin/CopyInviteButton";
 
 type FilterStatus = "all" | "responded" | "pending";
 type SortKey = "name" | "household" | "responded";
@@ -120,6 +121,13 @@ export function GuestList({ guests }: { guests: Guest[] }) {
                     {g.primaryGuestId && <span className="mr-1 text-neutral-300">↳</span>}
                     {g.fullName}
                   </span>
+                  {g.isPrimaryContact && (
+                    <CopyInviteButton
+                      key={g.fullName}
+                      fullName={g.fullName}
+                      hasHousehold={guests.some((member) => member.primaryGuestId === g.id)}
+                    />
+                  )}
                 </td>
                 <td className="whitespace-nowrap px-3 py-2.5 text-neutral-600">
                   {g.primaryGuestId ? householdName(g) : <span className="text-xs text-neutral-400">Primary</span>}
