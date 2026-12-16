@@ -71,7 +71,7 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     dateLabel: "Saturday, 13 March 2027",
     dateShort: "Sat 13 Mar",
     timeLabel: "10:30 am – 1:00 pm",
-    seatedBy: "Please be seated by 11:30 am",
+    seatedBy: "Please be seated by 11:00 am",
     photo: "/photos/bouquet.jpg",
     photoPosition: "center 30%",
     blurb: "A long, warm lunch with Yasmin's family.",
