@@ -96,7 +96,7 @@ export function RsvpForm({ primaryId, members, initialMessage, notePrompt, demo 
         return (
           <fieldset key={m.id} className="space-y-5 rounded-sm border border-sand-300 bg-sand-50 p-5 sm:p-6">
             <legend className="-mb-2 inline-flex items-baseline gap-2 px-2 font-serif text-2xl text-ink">
-              {members.length > 1 ? m.firstName : m.fullName}
+              {m.fullName}
               {m.id === primaryId && members.length > 1 && (
                 <span className="text-[10px] uppercase tracking-[0.25em] text-ink-soft">· you</span>
               )}
