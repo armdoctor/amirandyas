@@ -67,10 +67,10 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     kicker: "Yasmin's side",
     side: "yasmin",
     dateISO: "2027-03-13",
-    startTime: "11:00:00",
+    startTime: "10:30:00",
     dateLabel: "Saturday, 13 March 2027",
     dateShort: "Sat 13 Mar",
-    timeLabel: "11:00 am – 1:00 pm",
+    timeLabel: "10:30 am – 1:00 pm",
     seatedBy: "Please be seated by 11:30 am",
     photo: "/photos/bouquet.jpg",
     photoPosition: "center 30%",
@@ -117,10 +117,10 @@ export const EVENTS: Record<EventKey, EventInfo> = {
     shortName: "A · Family",
     kicker: "Amir's side",
     side: "amir",
-    dateISO: "2027-03-15",
+    dateISO: "2027-03-14",
     startTime: "10:30:00",
-    dateLabel: "Monday, 15 March 2027",
-    dateShort: "Mon 15 Mar",
+    dateLabel: "Sunday, 14 March 2027",
+    dateShort: "Sun 14 Mar",
     timeLabel: "10:30 am – 1:00 pm",
     seatedBy: "Please be seated by 11:00 am",
     photo: "/photos/golden.jpg",
@@ -131,6 +131,11 @@ export const EVENTS: Record<EventKey, EventInfo> = {
 
 export const EVENT_LIST: EventInfo[] = EVENT_KEYS.map((k) => EVENTS[k]);
 
+// Keep existing guest/CSV/admin column order; sort schedules independently.
+export const CHRONOLOGICAL_EVENTS: EventInfo[] = [...EVENT_LIST].sort(
+  (a, b) => `${a.dateISO}T${a.startTime}`.localeCompare(`${b.dateISO}T${b.startTime}`),
+);
+
 export function eventBySlug(slug: string): EventInfo | null {
   return EVENT_LIST.find((e) => e.slug === slug) ?? null;
 }
@@ -138,7 +143,7 @@ export function eventBySlug(slug: string): EventInfo | null {
 // Events grouped by calendar day, in chronological order.
 export function groupByDay(keys: readonly EventKey[]) {
   const days = new Map<string, { dateISO: string; dateLabel: string; events: EventInfo[] }>();
-  for (const e of EVENT_LIST) {
+  for (const e of CHRONOLOGICAL_EVENTS) {
     if (!keys.includes(e.key)) continue;
     const d = days.get(e.dateISO) ?? { dateISO: e.dateISO, dateLabel: e.dateLabel, events: [] };
     d.events.push(e);

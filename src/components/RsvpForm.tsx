@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { submitRsvp } from "@/app/actions/rsvp";
-import { EVENTS, EVENT_KEYS, type EventKey } from "@/lib/events";
+import { EVENTS, CHRONOLOGICAL_EVENTS, type EventKey } from "@/lib/events";
 import type { MemberRow } from "@/lib/household";
 import type { Attendance } from "@/lib/types";
 
@@ -92,7 +92,7 @@ export function RsvpForm({ primaryId, members, initialMessage, notePrompt, demo 
     <form onSubmit={onSubmit} className="space-y-6">
       {members.map((m, idx) => {
         const s = states[idx];
-        const keys = EVENT_KEYS.filter((k) => m.invitedTo.includes(k));
+        const keys = CHRONOLOGICAL_EVENTS.filter((event) => m.invitedTo.includes(event.key)).map((event) => event.key);
         return (
           <fieldset key={m.id} className="space-y-5 rounded-sm border border-sand-300 bg-sand-50 p-5 sm:p-6">
             <legend className="-mb-2 inline-flex items-baseline gap-2 px-2 font-serif text-2xl text-ink">

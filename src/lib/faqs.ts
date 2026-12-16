@@ -1,6 +1,5 @@
 import { VENUE } from "@/lib/events";
 
-// Placeholder answers marked [TBC] need the couple's confirmation.
 export const FAQS: { q: string; a: string }[] = [
   {
     q: "Where is it?",
@@ -8,11 +7,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What time should I arrive?",
-    a: "Your arrival time is shown on your invitation — please be seated by then.",
+    a: "Your arrival time is shown on your invitation — we highly encourage you to be seated by then.",
   },
   {
     q: "Is there a dress code?",
-    a: "[TBC] Smart or traditional attire. We'll share more closer to the date.",
+    a: "Smart or traditional attire.",
   },
   {
     q: "Can I bring my children?",
@@ -28,14 +27,14 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is there parking?",
-    a: "[TBC] Parking is available at the hotel. We'll confirm details closer to the date.",
+    a: "Parking is available at the hotel.",
   },
   {
     q: "When is the RSVP deadline?",
-    a: "[TBC] Please RSVP by the date we'll share here, so we can confirm numbers with the venue.",
+    a: "Please RSVP by 8 January 2027.",
   },
   {
     q: "Who can I contact if I have questions?",
-    a: "[TBC] Reach out to Amir or Yasmin directly.",
+    a: "Please contact Amir at 9295 7524 or Yasmin at 8666 6799.",
   },
 ];
