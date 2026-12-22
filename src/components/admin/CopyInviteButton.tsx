@@ -15,7 +15,7 @@ export function CopyInviteButton({ fullName, hasHousehold }: { fullName: string;
   async function copyInvite() {
     const message = [
       `Hi ${fullName}! We'd love for ${hasHousehold ? "you and your household" : "you"} to celebrate our wedding with us.`,
-      `Please view your invitation and RSVP here:\n${window.location.origin}/`,
+      "Please view your invitation and RSVP here:\nhttps://mirmin.co/",
       `Enter this name to open your invitation:\n${fullName}`,
       ...(hasHousehold ? ["You can RSVP for everyone in your household on the invitation."] : []),
       "With love,\nAmir & Yasmin",
